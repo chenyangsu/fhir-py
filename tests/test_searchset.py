@@ -81,7 +81,13 @@ class TestSearchSet:
 
     def test_include_recursive(self, client: Union[SyncFHIRClient, AsyncFHIRClient]):
         search_set = client.resources("Patient").include("Organization", "partof", recursive=True)
-        assert search_set.params == {"_include:recursive": ["Organization:partof"]}
+        assert search_set.params == {"_include:recurse": ["Organization:partof"]}
+
+    def test_revinclude_recursive(self, client: Union[SyncFHIRClient, AsyncFHIRClient]):
+        search_set = client.resources("Organization").revinclude(
+            "Organization", "partof", recursive=True
+        )
+        assert search_set.params == {"_revinclude:recurse": ["Organization:partof"]}
 
     def test_include_iterate(self, client: Union[SyncFHIRClient, AsyncFHIRClient]):
         search_set = (

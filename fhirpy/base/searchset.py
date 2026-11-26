@@ -304,7 +304,7 @@ class AbstractSearchSet(Generic[TClient, TResource], ABC):
             key_params.append("iterate")
         if recursive:
             # Works for FHIR v3.0-3.3
-            key_params.append("recursive")
+            key_params.append("recurse")
         key = ":".join(key_params)
 
         if resource_type == "*":
